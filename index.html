@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>持股市值分佈 2026-12-04</title>
+<title>持股市值分佈 2026-12-07</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
   * { box-sizing: border-box; }
@@ -43,7 +43,7 @@
 <body>
 <div class="wrap">
   <h1>持股市值分佈</h1>
-  <div class="sub">資料日期：2026-12-04　|　總市值：11,690,000</div>
+  <div class="sub">資料日期：2026-12-07　|　總市值：11,156,000</div>
 
   <div class="card">
     <div class="chart-box"><canvas id="pie"></canvas></div>
@@ -56,10 +56,10 @@
         <tr><th>商品</th><th class="num">市值</th><th class="num">平均成本</th><th class="num">浮動損益</th><th class="num">佔比</th></tr>
       </thead>
       <tbody>
-        <tr><td class="name"><span class="dot" style="background:#4e79a7"></span>台耀期126<span class="lots">3 口</span></td><td class="num">5,184,000</td><td class="num">817.70</td><td class="num pos">+277,800</td><td class="num">44.35%</td></tr><tr><td class="name"><span class="dot" style="background:#f28e2b"></span>臻鼎KY期126<span class="lots">6 口</span></td><td class="num">5,070,000</td><td class="num">390.01</td><td class="num pos">+389,880</td><td class="num">43.37%</td></tr><tr><td class="name"><span class="dot" style="background:#e15759"></span>全新期126<span class="lots">2 口</span></td><td class="num">1,436,000</td><td class="num">339.25</td><td class="num pos">+79,000</td><td class="num">12.28%</td></tr>
+        <tr><td class="name"><span class="dot" style="background:#4e79a7"></span>台耀期126<span class="lots">3 口</span></td><td class="num">4,998,000</td><td class="num">817.70</td><td class="num pos">+91,800</td><td class="num">44.80%</td></tr><tr><td class="name"><span class="dot" style="background:#f28e2b"></span>臻鼎KY期126<span class="lots">6 口</span></td><td class="num">4,800,000</td><td class="num">390.01</td><td class="num pos">+119,880</td><td class="num">43.03%</td></tr><tr><td class="name"><span class="dot" style="background:#e15759"></span>全新期126<span class="lots">2 口</span></td><td class="num">1,358,000</td><td class="num">339.25</td><td class="num pos">+1,000</td><td class="num">12.17%</td></tr>
       </tbody>
       <tfoot>
-        <tr><td>總計</td><td class="num">11,690,000</td><td class="num">—</td><td class="num pos">+746,680</td><td class="num">100.00%</td></tr>
+        <tr><td>總計</td><td class="num">11,156,000</td><td class="num">—</td><td class="num pos">+212,680</td><td class="num">100.00%</td></tr>
       </tfoot>
     </table>
     </div>
@@ -68,7 +68,7 @@
 
 <script>
   const labels = ["台耀期126", "臻鼎KY期126", "全新期126"];
-  const values = [5184000.0, 5070000.0, 1436000.0];
+  const values = [4998000.0, 4800000.0, 1358000.0];
   const colors = ["#4e79a7", "#f28e2b", "#e15759"];
   const total = values.reduce((a, b) => a + b, 0);
   const isNarrow = window.matchMedia('(max-width: 600px)').matches;
