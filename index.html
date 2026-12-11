@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>持股市值分佈 2026-12-10</title>
+<title>持股市值分佈 2026-12-11</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
   * { box-sizing: border-box; }
@@ -43,7 +43,7 @@
 <body>
 <div class="wrap">
   <h1>持股市值分佈</h1>
-  <div class="sub">資料日期：2026-12-10　|　總市值：5,363,100</div>
+  <div class="sub">資料日期：2026-12-11　|　總市值：5,269,400</div>
 
   <div class="card">
     <div class="chart-box"><canvas id="pie"></canvas></div>
@@ -56,10 +56,10 @@
         <tr><th>商品</th><th class="num">市值</th><th class="num">平均成本</th><th class="num">浮動損益</th><th class="num">佔比</th></tr>
       </thead>
       <tbody>
-        <tr><td class="name"><span class="dot" style="background:#4e79a7"></span>小型台指126<span class="lots">2 口</span></td><td class="num">3,907,100</td><td class="num">38,920.00</td><td class="num pos">+15,100</td><td class="num">72.85%</td></tr><tr><td class="name"><span class="dot" style="background:#f28e2b"></span>臻鼎KY期126<span class="lots">2 口</span></td><td class="num">1,456,000</td><td class="num">390.01</td><td class="num neg">-104,040</td><td class="num">27.15%</td></tr>
+        <tr><td class="name"><span class="dot" style="background:#4e79a7"></span>小型台指126<span class="lots">2 口</span></td><td class="num">3,893,400</td><td class="num">38,920.00</td><td class="num pos">+1,400</td><td class="num">73.89%</td></tr><tr><td class="name"><span class="dot" style="background:#f28e2b"></span>臻鼎KY期126<span class="lots">2 口</span></td><td class="num">1,376,000</td><td class="num">390.01</td><td class="num neg">-184,040</td><td class="num">26.11%</td></tr>
       </tbody>
       <tfoot>
-        <tr><td>總計</td><td class="num">5,363,100</td><td class="num">—</td><td class="num neg">-88,940</td><td class="num">100.00%</td></tr>
+        <tr><td>總計</td><td class="num">5,269,400</td><td class="num">—</td><td class="num neg">-182,640</td><td class="num">100.00%</td></tr>
       </tfoot>
     </table>
     </div>
@@ -68,7 +68,7 @@
 
 <script>
   const labels = ["小型台指126", "臻鼎KY期126"];
-  const values = [3907100.0, 1456000.0];
+  const values = [3893400.0, 1376000.0];
   const colors = ["#4e79a7", "#f28e2b"];
   const total = values.reduce((a, b) => a + b, 0);
   const isNarrow = window.matchMedia('(max-width: 600px)').matches;
