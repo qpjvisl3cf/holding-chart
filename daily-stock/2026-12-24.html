@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日股市報告 2026/12/24</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: "Microsoft JhengHei", "Segoe UI", sans-serif; margin: 0; padding: 24px;
+         background: #f5f6f8; color: #222; -webkit-text-size-adjust: 100%; }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 28px 0 10px; padding-left: 10px; border-left: 4px solid #999; }
+  h2.up { border-color: #d32f2f; }
+  h2.down { border-color: #2e7d32; }
+  .sub { color: #666; font-size: 14px; margin-bottom: 20px; }
+  .card { background: #fff; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 4px rgba(0,0,0,.08);
+          margin-bottom: 14px; }
+  .chart-box { position: relative; height: 350px; }
+  .us-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 8px; }
+  .rank { display: inline-block; min-width: 24px; height: 24px; line-height: 24px; text-align: center;
+           border-radius: 50%; background: #eee; color: #555; font-size: 13px; font-weight: 700; }
+  .us-label { font-weight: 700; font-size: 16px; }
+  .us-price { font-variant-numeric: tabular-nums; }
+  .us-chg { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .us-vol { color: #888; font-size: 13px; }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid #eee; text-align: left; white-space: nowrap; }
+  th { color: #888; font-weight: 600; font-size: 12px; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.code { color: #666; font-variant-numeric: tabular-nums; }
+  .pos { color: #d32f2f; }
+  .neg { color: #2e7d32; }
+  .muted { color: #aaa; }
+  .empty { color: #999; font-size: 13px; padding: 6px 0; }
+  .foot { color: #999; font-size: 12px; margin-top: 24px; text-align: center; }
+  @media (max-width: 600px) {
+    body { padding: 12px; }
+    h1 { font-size: 19px; }
+    h2 { font-size: 15px; margin-top: 20px; }
+    .card { padding: 12px; border-radius: 10px; }
+    .us-label { font-size: 15px; }
+    table { font-size: 12px; }
+    th, td { padding: 5px 5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📊 每日股市報告 2026/12/24</h1>
+  <div class="sub">美股：市值 10B↑・成交量前 250・漲跌幅前 10　|　台股：前一交易日收盤與三大法人（外資／投信，單位：張）</div>
+
+  <div class="card">
+    <div class="chart-box"><canvas id="bar"></canvas></div>
+  </div>
+
+  <h2 class="up">🇺🇸 漲幅前 10 與台股供應鏈</h2>
+  
+    <div class="card">
+      <div class="us-head">
+        <span class="rank">1</span>
+        <span class="us-label">ANT</span>
+        <span class="us-price">$152.91</span>
+        <span class="us-chg pos">▲10.92%</span>
+        <span class="us-vol">Vol 151.4M</span>
+      </div><div class="empty">無對應台股供應鏈</div>
+    </div>
+    <div class="card">
+      <div class="us-head">
+        <span class="rank">2</span>
+        <span class="us-label">CRWV CoreWeave(AI基建)</span>
+        <span class="us-price">$55.74</span>
+        <span class="us-chg pos">▲6.64%</span>
+        <span class="us-vol">Vol 42.8M</span>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>代碼</th><th>台股</th><th class="num">收盤</th><th class="num">漲跌</th><th class="num">外資(張)</th><th class="num">投信(張)</th></tr></thead>
+        <tbody><tr><td class="code">6669</td><td class="name">緯穎</td><td class="num">1,545.0</td><td class="num"><span class="neg">▼80.0 (4.9%)</span></td><td class="num"><span class="neg">-2,474</span></td><td class="num"><span class="pos">3,435</span></td></tr><tr><td class="code">2382</td><td class="name">廣達</td><td class="num">289.5</td><td class="num"><span class="pos">▲3.0 (1.1%)</span></td><td class="num"><span class="neg">-7,005</span></td><td class="num"><span class="pos">15,449</span></td></tr><tr><td class="code">2317</td><td class="name">鴻海</td><td class="num">219.5</td><td class="num"><span class="neg">▼6.0 (2.7%)</span></td><td class="num"><span class="neg">-8,562</span></td><td class="num"><span class="pos">8,329</span></td></tr></tbody>
+      </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="us-head">
+        <span class="rank">3</span>
+        <span class="us-label">SMCI 超微電腦(大型科技)</span>
+        <span class="us-price">$27.40</span>
+        <span class="us-chg pos">▲5.47%</span>
+        <span class="us-vol">Vol 22.9M</span>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>代碼</th><th>台股</th><th class="num">收盤</th><th class="num">漲跌</th><th class="num">外資(張)</th><th class="num">投信(張)</th></tr></thead>
+        <tbody><tr><td class="code">8210</td><td class="name">勤誠</td><td class="num">420.0</td><td class="num"><span class="neg">▼19.0 (4.3%)</span></td><td class="num"><span class="pos">18</span></td><td class="num"><span class="neg">-1</span></td></tr><tr><td class="code">2059</td><td class="name">川湖</td><td class="num">5,220.0</td><td class="num"><span class="neg">▼250.0 (4.6%)</span></td><td class="num"><span class="pos">139</span></td><td class="num"><span class="neg">-166</span></td></tr><tr><td class="code">3017</td><td class="name">奇鋐</td><td class="num">2,115.0</td><td class="num"><span class="neg">▼230.0 (9.8%)</span></td><td class="num"><span class="pos">627</span></td><td class="num"><span class="neg">-513</span></td></tr></tbody>
+      </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="us-head">
+        <span class="rank">4</span>
+        <span class="us-label">COHR 高意(光通訊)</span>
+        <span class="us-price">$261.73</span>
+        <span class="us-chg pos">▲5.27%</span>
+        <span class="us-vol">Vol 6.2M</span>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>代碼</th><th>台股</th><th class="num">收盤</th><th class="num">漲跌</th><th class="num">外資(張)</th><th class="num">投信(張)</th></tr></thead>
+        <tbody><tr><td class="code">3081</td><td class="name">聯亞</td><td class="num">1,345.0</td><td class="num"><span class="neg">▼145.0 (9.7%)</span></td><td class="num"><span class="neg">-457</span></td><td class="num"><span class="neg">-130</span></td></tr><tr><td class="code">4979</td><td class="name">華星光</td><td class="num">278.5</td><td class="num"><span class="neg">▼30.5 (9.9%)</span></td><td class="num"><span class="neg">-675</span></td><td class="num"><span class="pos">169</span></td></tr><tr><td class="code">3450</td><td class="name">聯鈞</td><td class="num">248.5</td><td class="num"><span class="neg">▼27.5 (10.0%)</span></td><td class="num"><span class="neg">-724</span></td><td class="num"><span class="pos">0</span></td></tr></tbody>
+      </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="us-head">
+        <span class="rank">5</span>
+        <span class="us-label">BE Bloom Energy(燃料電池)</span>
+        <span class="us-price">$217.51</span>
+        <span class="us-chg pos">▲5.07%</span>
+        <span class="us-vol">Vol 10.3M</span>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>代碼</th><th>台股</th><th class="num">收盤</th><th class="num">漲跌</th><th class="num">外資(張)</th><th class="num">投信(張)</th></tr></thead>
+        <tbody><tr><td class="code">8996</td><td class="name">高力</td><td class="num">1,135.0</td><td class="num"><span class="neg">▼125.0 (9.9%)</span></td><td class="num"><span class="pos">292</span></td><td class="num"><span class="pos">2</span></td></tr><tr><td class="code">6282</td><td class="name">康舒</td><td class="num">32.8</td><td class="num"><span class="neg">▼1.7 (4.8%)</span></td><td class="num"><span class="neg">-335</span></td><td class="num"><span class="pos">0</span></td></tr></tbody>
+      </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="us-head">
+        <span class="rank">6</span>
+        <span class="us-label">NVDA 輝達(半導體)</span>
+        <span class="us-price">$140.81</span>
+        <span class="us-chg pos">▲4.36%</span>
+        <span class="us-vol">Vol 196.6M</span>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>代碼</th><th>台股</th><th class="num">收盤</th><th class="num">漲跌</th><th class="num">外資(張)</th><th class="num">投信(張)</th></tr></thead>
+        <tbody><tr><td class="code">2330</td><td class="name">台積電</td><td class="num">2,065.0</td><td class="num"><span class="neg">▼80.0 (3.7%)</span></td><td class="num"><span class="neg">-3,411</span></td><td class="num"><span class="neg">-67</span></td></tr><tr><td class="code">6669</td><td class="name">緯穎</td><td class="num">1,545.0</td><td class="num"><span class="neg">▼80.0 (4.9%)</span></td><td class="num"><span class="neg">-2,474</span></td><td class="num"><span class="pos">3,435</span></td></tr><tr><td class="code">2382</td><td class="name">廣達</td><td class="num">289.5</td><td class="num"><span class="pos">▲3.0 (1.1%)</span></td><td class="num"><span class="neg">-7,005</span></td><td class="num"><span class="pos">15,449</span></td></tr></tbody>
+      </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="us-head">
+        <span class="rank">7</span>
+        <span class="us-label">GME 遊戲驛站(零售)</span>
+        <span class="us-price">$21.40</span>
+        <span class="us-chg pos">▲4.19%</span>
+        <span class="us-vol">Vol 6.8M</span>
+      </div><div class="empty">無對應台股供應鏈</div>
+    </div>
+    <div class="card">
+      <div class="us-head">
+        <span class="rank">8</span>
+        <span class="us-label">CRDO Credo(半導體)</span>
+        <span class="us-price">$96.99</span>
+        <span class="us-chg pos">▲3.94%</span>
+        <span class="us-vol">Vol 5.1M</span>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>代碼</th><th>台股</th><th class="num">收盤</th><th class="num">漲跌</th><th class="num">外資(張)</th><th class="num">投信(張)</th></tr></thead>
+        <tbody><tr><td class="code">2330</td><td class="name">台積電</td><td class="num">2,065.0</td><td class="num"><span class="neg">▼80.0 (3.7%)</span></td><td class="num"><span class="neg">-3,411</span></td><td class="num"><span class="neg">-67</span></td></tr><tr><td class="code">3665</td><td class="name">貿聯-KY</td><td class="num">1,145.0</td><td class="num"><span class="neg">▼120.0 (9.5%)</span></td><td class="num"><span class="pos">1,337</span></td><td class="num"><span class="neg">-360</span></td></tr><tr><td class="code">3711</td><td class="name">日月光</td><td class="num">496.5</td><td class="num"><span class="neg">▼33.5 (6.3%)</span></td><td class="num"><span class="pos">358</span></td><td class="num"><span class="neg">-3,149</span></td></tr></tbody>
+      </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="us-head">
+        <span class="rank">9</span>
+        <span class="us-label">SPCX SpaceX(太空)</span>
+        <span class="us-price">$154.91</span>
+        <span class="us-chg pos">▲3.03%</span>
+        <span class="us-vol">Vol 112.1M</span>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>代碼</th><th>台股</th><th class="num">收盤</th><th class="num">漲跌</th><th class="num">外資(張)</th><th class="num">投信(張)</th></tr></thead>
+        <tbody><tr><td class="code">3491</td><td class="name">昇達科</td><td class="num">1,525.0</td><td class="num"><span class="neg">▼95.0 (5.9%)</span></td><td class="num"><span class="neg">-20</span></td><td class="num"><span class="pos">55</span></td></tr><tr><td class="code">6285</td><td class="name">啟碁</td><td class="num">282.0</td><td class="num"><span class="pos">▲2.5 (0.9%)</span></td><td class="num"><span class="neg">-272</span></td><td class="num"><span class="pos">3,923</span></td></tr><tr><td class="code">2314</td><td class="name">台揚</td><td class="num">2.1</td><td class="num"><span class="muted">－0.0 (1.9%)</span></td><td class="num"><span class="muted">—</span></td><td class="num"><span class="muted">—</span></td></tr></tbody>
+      </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="us-head">
+        <span class="rank">10</span>
+        <span class="us-label">HPE 惠普企業(大型科技)</span>
+        <span class="us-price">$49.95</span>
+        <span class="us-chg pos">▲2.93%</span>
+        <span class="us-vol">Vol 16.4M</span>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>代碼</th><th>台股</th><th class="num">收盤</th><th class="num">漲跌</th><th class="num">外資(張)</th><th class="num">投信(張)</th></tr></thead>
+        <tbody><tr><td class="code">2356</td><td class="name">英業達</td><td class="num">39.8</td><td class="num"><span class="neg">▼1.0 (2.3%)</span></td><td class="num"><span class="pos">1,219</span></td><td class="num"><span class="neg">-1,441</span></td></tr><tr><td class="code">2317</td><td class="name">鴻海</td><td class="num">219.5</td><td class="num"><span class="neg">▼6.0 (2.7%)</span></td><td class="num"><span class="neg">-8,562</span></td><td class="num"><span class="pos">8,329</span></td></tr><tr><td class="code">3231</td><td class="name">緯創</td><td class="num">143.5</td><td class="num"><span class="neg">▼4.5 (3.0%)</span></td><td class="num"><span class="neg">-253</span></td><td class="num"><span class="neg">-21</span></td></tr></tbody>
+      </table>
+      </div>
+    </div>
+
+  <h2 class="down">🇺🇸 跌幅前 10 與台股供應鏈</h2>
+  
+    <div class="card">
+      <div class="us-head">
+        <span class="rank">1</span>
+        <span class="us-label">ASTS AST SpaceMobile(太空)</span>
+        <span class="us-price">$28.56</span>
+        <span class="us-chg neg">▼5.18%</span>
+        <span class="us-vol">Vol 16.9M</span>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>代碼</th><th>台股</th><th class="num">收盤</th><th class="num">漲跌</th><th class="num">外資(張)</th><th class="num">投信(張)</th></tr></thead>
+        <tbody><tr><td class="code">3491</td><td class="name">昇達科</td><td class="num">1,525.0</td><td class="num"><span class="neg">▼95.0 (5.9%)</span></td><td class="num"><span class="neg">-20</span></td><td class="num"><span class="pos">55</span></td></tr><tr><td class="code">6285</td><td class="name">啟碁</td><td class="num">282.0</td><td class="num"><span class="pos">▲2.5 (0.9%)</span></td><td class="num"><span class="neg">-272</span></td><td class="num"><span class="pos">3,923</span></td></tr><tr><td class="code">2314</td><td class="name">台揚</td><td class="num">2.1</td><td class="num"><span class="muted">－0.0 (1.9%)</span></td><td class="num"><span class="muted">—</span></td><td class="num"><span class="muted">—</span></td></tr></tbody>
+      </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="us-head">
+        <span class="rank">2</span>
+        <span class="us-label">IONQ IonQ(量子運算)</span>
+        <span class="us-price">$31.21</span>
+        <span class="us-chg neg">▼4.56%</span>
+        <span class="us-vol">Vol 20.6M</span>
+      </div><div class="empty">無對應台股供應鏈</div>
+    </div>
+    <div class="card">
+      <div class="us-head">
+        <span class="rank">3</span>
+        <span class="us-label">RKT 火箭公司(金融科技)</span>
+        <span class="us-price">$15.36</span>
+        <span class="us-chg neg">▼2.04%</span>
+        <span class="us-vol">Vol 20.1M</span>
+      </div><div class="empty">無對應台股供應鏈</div>
+    </div>
+    <div class="card">
+      <div class="us-head">
+        <span class="rank">4</span>
+        <span class="us-label">LSCC 萊迪思(半導體)</span>
+        <span class="us-price">$183.90</span>
+        <span class="us-chg neg">▼1.86%</span>
+        <span class="us-vol">Vol 5.3M</span>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>代碼</th><th>台股</th><th class="num">收盤</th><th class="num">漲跌</th><th class="num">外資(張)</th><th class="num">投信(張)</th></tr></thead>
+        <tbody><tr><td class="code">2330</td><td class="name">台積電</td><td class="num">2,065.0</td><td class="num"><span class="neg">▼80.0 (3.7%)</span></td><td class="num"><span class="neg">-3,411</span></td><td class="num"><span class="neg">-67</span></td></tr><tr><td class="code">3711</td><td class="name">日月光</td><td class="num">496.5</td><td class="num"><span class="neg">▼33.5 (6.3%)</span></td><td class="num"><span class="pos">358</span></td><td class="num"><span class="neg">-3,149</span></td></tr></tbody>
+      </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="us-head">
+        <span class="rank">5</span>
+        <span class="us-label">SKYD Skydance(媒體)</span>
+        <span class="us-price">$8.48</span>
+        <span class="us-chg neg">▼1.85%</span>
+        <span class="us-vol">Vol 15.6M</span>
+      </div><div class="empty">無對應台股供應鏈</div>
+    </div>
+    <div class="card">
+      <div class="us-head">
+        <span class="rank">6</span>
+        <span class="us-label">RIG</span>
+        <span class="us-price">$4.79</span>
+        <span class="us-chg neg">▼1.64%</span>
+        <span class="us-vol">Vol 29.6M</span>
+      </div><div class="empty">無對應台股供應鏈</div>
+    </div>
+    <div class="card">
+      <div class="us-head">
+        <span class="rank">7</span>
+        <span class="us-label">VG Vonage(電信)</span>
+        <span class="us-price">$11.38</span>
+        <span class="us-chg neg">▼1.56%</span>
+        <span class="us-vol">Vol 8.6M</span>
+      </div><div class="empty">無對應台股供應鏈</div>
+    </div>
+    <div class="card">
+      <div class="us-head">
+        <span class="rank">8</span>
+        <span class="us-label">WIT 維普羅(IT服務)</span>
+        <span class="us-price">$2.08</span>
+        <span class="us-chg neg">▼1.42%</span>
+        <span class="us-vol">Vol 5.7M</span>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>代碼</th><th>台股</th><th class="num">收盤</th><th class="num">漲跌</th><th class="num">外資(張)</th><th class="num">投信(張)</th></tr></thead>
+        <tbody><tr><td class="code">6214</td><td class="name">精誠</td><td class="num">235.0</td><td class="num"><span class="pos">▲21.0 (9.8%)</span></td><td class="num"><span class="neg">-810</span></td><td class="num"><span class="pos">471</span></td></tr><tr><td class="code">2471</td><td class="name">資通</td><td class="num">102.0</td><td class="num"><span class="pos">▲1.0 (1.0%)</span></td><td class="num"><span class="neg">-91</span></td><td class="num"><span class="pos">0</span></td></tr></tbody>
+      </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="us-head">
+        <span class="rank">9</span>
+        <span class="us-label">CPNG 酷澎(電商)</span>
+        <span class="us-price">$18.14</span>
+        <span class="us-chg neg">▼1.25%</span>
+        <span class="us-vol">Vol 15.6M</span>
+      </div><div class="empty">無對應台股供應鏈</div>
+    </div>
+    <div class="card">
+      <div class="us-head">
+        <span class="rank">10</span>
+        <span class="us-label">TME 騰訊音樂(串流媒體)</span>
+        <span class="us-price">$10.39</span>
+        <span class="us-chg neg">▼1.24%</span>
+        <span class="us-vol">Vol 5.0M</span>
+      </div><div class="empty">無對應台股供應鏈</div>
+    </div>
+
+  <div class="foot">資料來源：Yahoo Finance、TWSE／TPEx 三大法人　|　每個交易日 07:00 自動更新</div>
+</div>
+
+<script>
+  const ranks     = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"];
+  const gainVals  = [10.92, 6.64, 5.47, 5.27, 5.07, 4.36, 4.19, 3.94, 3.03, 2.93];
+  const lossVals  = [-5.18, -4.56, -2.04, -1.86, -1.85, -1.64, -1.56, -1.42, -1.25, -1.24];
+  const gainSyms  = ["ANT", "CRWV", "SMCI", "COHR", "BE", "NVDA", "GME", "CRDO", "SPCX", "HPE"];
+  const lossSyms  = ["ASTS", "IONQ", "RKT", "LSCC", "SKYD", "RIG", "VG", "WIT", "CPNG", "TME"];
+  const gainNames = ["ANT", "CRWV CoreWeave(AI基建)", "SMCI 超微電腦(大型科技)", "COHR 高意(光通訊)", "BE Bloom Energy(燃料電池)", "NVDA 輝達(半導體)", "GME 遊戲驛站(零售)", "CRDO Credo(半導體)", "SPCX SpaceX(太空)", "HPE 惠普企業(大型科技)"];
+  const lossNames = ["ASTS AST SpaceMobile(太空)", "IONQ IonQ(量子運算)", "RKT 火箭公司(金融科技)", "LSCC 萊迪思(半導體)", "SKYD Skydance(媒體)", "RIG", "VG Vonage(電信)", "WIT 維普羅(IT服務)", "CPNG 酷澎(電商)", "TME 騰訊音樂(串流媒體)"];
+  const XMAX = 12;
+
+  // 在每根長條末端畫上美股代碼：漲幅在條右側、跌幅在條左側
+  const symbolLabels = {
+    id: 'symbolLabels',
+    afterDatasetsDraw(chart) {
+      const { ctx } = chart;
+      ctx.save();
+      ctx.font = '600 11px "Microsoft JhengHei", "Segoe UI", sans-serif';
+      ctx.textBaseline = 'middle';
+      chart.data.datasets.forEach((ds, di) => {
+        const meta = chart.getDatasetMeta(di);
+        meta.data.forEach((bar, i) => {
+          const v = ds.data[i];
+          if (v === null || v === undefined) return;
+          const sym = di === 0 ? gainSyms[i] : lossSyms[i];
+          ctx.fillStyle = ds.backgroundColor;
+          if (v >= 0) { ctx.textAlign = 'left';  ctx.fillText(sym, bar.x + 4, bar.y); }
+          else        { ctx.textAlign = 'right'; ctx.fillText(sym, bar.x - 4, bar.y); }
+        });
+      });
+      ctx.restore();
+    }
+  };
+
+  new Chart(document.getElementById('bar'), {
+    type: 'bar',
+    data: {
+      labels: ranks,
+      datasets: [
+        { label: '漲幅', data: gainVals, backgroundColor: '#d32f2f',   borderRadius: 3 },
+        { label: '跌幅', data: lossVals, backgroundColor: '#2e7d32', borderRadius: 3 }
+      ]
+    },
+    plugins: [symbolLabels],
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            title: function(items) {
+              const it = items[0];
+              return (it.datasetIndex === 0 ? gainNames : lossNames)[it.dataIndex];
+            },
+            label: function(ctx) { const v = ctx.parsed.x; return (v >= 0 ? '▲' : '▼') + Math.abs(v).toFixed(2) + '%'; }
+          }
+        }
+      },
+      scales: {
+        x: { min: -XMAX, max: XMAX, stacked: true,
+              ticks: { callback: function(v) { return Math.abs(v) + '%'; } }, grid: { color: '#eee' } },
+        y: { stacked: true, title: { display: true, text: '排名', color: '#888', font: { size: 11 } },
+              ticks: { font: { size: 12, weight: '600' } }, grid: { display: false } }
+      }
+    }
+  });
+</script>
+</body>
+</html>
